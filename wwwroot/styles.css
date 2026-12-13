@@ -1,0 +1,185 @@
+:root {
+    color-scheme: light;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #1f2937;
+    background: #f3f6fb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+}
+
+.page {
+    width: min(100% - 2rem, 760px);
+    margin: 0 auto;
+    padding: 3rem 0;
+}
+
+.page-header {
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.5rem;
+    color: #5263c3;
+    font-weight: 700;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.intro {
+    margin-bottom: 0;
+    color: #5b6472;
+}
+
+.panel {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgb(31 41 55 / 5%);
+}
+
+.panel h2 {
+    margin-bottom: 1rem;
+}
+
+form {
+    display: grid;
+    gap: 0.65rem;
+}
+
+label {
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    min-height: 2.75rem;
+    margin-bottom: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd3df;
+    border-radius: 8px;
+    font: inherit;
+}
+
+input:focus {
+    border-color: #5263c3;
+    outline: 3px solid rgb(82 99 195 / 16%);
+}
+
+button {
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: #4355b5;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35469f;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.secondary-button {
+    min-height: 2.25rem;
+    background: #edf0fb;
+    color: #35469f;
+}
+
+.secondary-button:hover {
+    background: #dfe4f8;
+}
+
+.status {
+    min-height: 1.5rem;
+    margin: 0.25rem 0 0;
+    color: #35469f;
+}
+
+.status.error {
+    color: #b42318;
+}
+
+.books-list {
+    display: grid;
+    gap: 0.75rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.book-card {
+    padding: 1rem;
+    border: 1px solid #e5e9f1;
+    border-radius: 10px;
+    background: #fbfcff;
+}
+
+.book-card h3 {
+    margin: 0 0 0.35rem;
+}
+
+.book-card p,
+.book-card small {
+    margin: 0;
+    color: #5b6472;
+}
+
+.book-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.book-actions button {
+    min-height: 2.25rem;
+}
+
+.delete-button {
+    background: #b42318;
+}
+
+.delete-button:hover {
+    background: #912018;
+}
+
+@media (max-width: 520px) {
+    .page {
+        padding: 1.5rem 0;
+    }
+
+    .panel {
+        padding: 1rem;
+    }
+}

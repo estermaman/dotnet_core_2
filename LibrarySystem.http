@@ -1,6 +1,43 @@
 @LibrarySystem_HostAddress = http://localhost:5257
 
-GET {{LibrarySystem_HostAddress}}/weatherforecast/
+### Get all books
+GET {{LibrarySystem_HostAddress}}/api/books
 Accept: application/json
 
 ###
+
+### Add a book with an unused ID
+POST {{LibrarySystem_HostAddress}}/api/books
+Content-Type: application/json
+
+{
+  "id": 5,
+  "title": "ספר לבדיקה",
+  "author": "מחבר/ת לדוגמה"
+}
+
+###
+
+### Update the book created above
+PUT {{LibrarySystem_HostAddress}}/api/books/5
+Content-Type: application/json
+
+{
+  "id": 5,
+  "title": "ספר מעודכן",
+  "author": "מחבר/ת לדוגמה"
+}
+
+###
+
+### Delete the book created above
+DELETE {{LibrarySystem_HostAddress}}/api/books/5
+### Add a library user
+POST {{LibrarySystem_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "name": "ישראל ישראלי",
+  "email": "israel@example.com",
+  "phone": "050-1234567"
+}

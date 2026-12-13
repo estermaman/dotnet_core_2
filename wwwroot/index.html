@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>הספרייה שלי</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <p class="eyebrow">ניהול אוסף הספרים</p>
+            <h1>הספרייה שלי</h1>
+            <p class="intro">צפייה, הוספה, עריכה ומחיקה של ספרים באוסף.</p>
+        </header>
+
+        <section class="panel" aria-labelledby="add-book-heading">
+            <h2 id="add-book-heading">הוספת ספר</h2>
+            <form id="book-form">
+                <label for="book-id">מזהה הספר</label>
+                <input id="book-id" name="id" type="number" min="1" step="1" required>
+
+                <label for="book-title">שם הספר</label>
+                <input id="book-title" name="title" type="text" maxlength="200" required>
+
+                <label for="book-author">שם המחבר או המחברת</label>
+                <input id="book-author" name="author" type="text" maxlength="200" required>
+
+                <button id="submit-book-button" type="submit">הוספת הספר</button>
+                <button id="cancel-edit-button" class="secondary-button" type="button" hidden>ביטול עריכה</button>
+                <p id="status-message" class="status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="books-heading">
+            <div class="section-heading">
+                <h2 id="books-heading">הספרים באוסף</h2>
+                <button id="refresh-button" class="secondary-button" type="button">רענון</button>
+            </div>
+            <ul id="books-list" class="books-list" aria-live="polite"></ul>
+        </section>
+    </main>
+</body>
+</html>

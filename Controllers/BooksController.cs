@@ -22,14 +22,36 @@ public class BooksController : ControllerBase
     }
 
     [HttpPost]
-public IActionResult AddBook([FromBody] Book newBook)
-{
-    if (newBook == null)
+    public IActionResult AddBook([FromBody] Book newBook)
     {
-        return BadRequest("נתוני הספר שגויים");
-    }
-    _bookService.AddBook(newBook);
+        if (newBook == null)
+        {
+            return BadRequest("נתוני הספר שגויים");
+        }
 
-    return Ok("הספר נוסף בהצלחה למערכת");
-}
+        if (!_bookService.AddBook(newBook))
+        {
+            return Conflict("כבר קיים ספר עם מזהה זה.");
+        }
+
+        return Ok("הספר נוסף בהצלחה למערכת");
+    }
+
+    [HttpPut("{id:int}")]
+    public IActionResult UpdateBook(int id, [FromBody] Book updatedBook)
+    {
+        if (updatedBook == null)
+        {
+            return BadRequest("נתוני הספר שגויים");
+        }
+
+        var book = _bookService.UpdateBook(id, updatedBook);
+        return book is null ? NotFound() : Ok(book);
+    }
+
+    [HttpDelete("{id:int}")]
+    public IActionResult DeleteBook(int id)
+    {
+        return _bookService.DeleteBook(id) ? NoContent() : NotFound();
+    }
 }

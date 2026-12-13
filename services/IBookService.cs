@@ -5,6 +5,8 @@ namespace LibrarySystem.Services
     public interface IBookService
     {
         List<Book> GetAllBooks();
-        void AddBook(Book bookTitle);
+        bool AddBook(Book book);
+        Book? UpdateBook(int id, Book updatedBook);
+        bool DeleteBook(int id);
     }
 }
