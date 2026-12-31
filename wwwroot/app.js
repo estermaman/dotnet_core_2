@@ -1,3 +1,6 @@
+const API_BASE = (window.API_BASE_URL || "").replace(/\/+$/, "");
+const apiUrl = (path) => `${API_BASE}${path}`;
+
 const booksList = document.querySelector("#books-list");
 const bookForm = document.querySelector("#book-form");
 const statusMessage = document.querySelector("#status-message");
